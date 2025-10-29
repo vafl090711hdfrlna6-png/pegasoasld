@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ventas - NeoSweet Admin</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header>
+    <h1>Dulcería PEPE - Ventas</h1>
+    <nav>
+      <ul class="admin-menu">
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="ventas.html">Ventas</a></li>
+        <li><a href="index.html">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="registro-venta">
+    <h2>Registrar Venta</h2>
+    <form id="formVenta">
+      <label for="producto">Producto:</label>
+      <select id="producto" required>
+        <option value="" disabled selected>Selecciona un producto</option>
+      </select>
+
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" min="1" value="1" required />
+
+      <p id="total">Total: $0.00</p>
+
+      <button type="submit">Registrar Venta</button>
+    </form>
+  </section>
+
+  <section class="ventas-lista">
+    <h2>Ventas Registradas</h2>
+    <table class="ventas-table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Total ($)</th>
+        </tr>
+      </thead>
+      <tbody id="ventasBody">
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    // Para simplicidad, mismo array que en productos.html, en real usarías API o almacenamiento común.
+    const productos = [
+      { nombre: "Caramelos de Menta", descripcion: "Deliciosos caramelos refrescantes.", precio: 10.50 },
+      { nombre: "Chocolate Amargo", descripcion: "Chocolate con 70% cacao.", precio: 25.00 },
+      { nombre: "Gomitas de Frutas", descripcion: "Gomitas suaves con sabor a frutas naturales.", precio: 15.00 }
+    ];
+
+    const selectProducto = document.getElementById('producto');
+    const cantidadInput = document.getElementById('cantidad');
+    const totalP = document.getElementById('total');
+    const ventasBody = document.getElementById('ventasBody');
+    const formVenta = document.getElementById('formVenta');
+    let ventas = [];
+
+    // Carga productos en select
+    function cargarProductos(){
+      productos.forEach((p, i) => {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = p.nombre;
+        selectProducto.appendChild(option);
+      });
+    }
+
+    // Actualiza total
+    function actualizarTotal(){
+      const prodIndex = selectProducto.value;
+      const cantidad = parseInt(cantidadInput.value);
+      if(prodIndex !== "" && cantidad > 0){
+        const precio = productos[prodIndex].precio;
+        totalP.textContent = `Total: $${(precio * cantidad).toFixed(2)}`;
+      } else {
+        totalP.textContent = "Total: $0.00";
+      }
+    }
+
+    selectProducto.addEventListener('change', actualizarTotal);
+    cantidadInput.addEventListener('input', actualizarTotal);
+
+    formVenta.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prodIndex = selectProducto.value;
+      const cantidad = parseInt(cantidadInput.value);
+      if(prodIndex !== "" && cantidad > 0){
+        const producto = productos[prodIndex];
+        const total = producto.precio * cantidad;
+        ventas.push({ producto: producto.nombre, cantidad, total });
+        actualizarTablaVentas();
+        formVenta.reset();
+        totalP.textContent = "Total: $0.00";
+      }
+    });
+
+    function actualizarTablaVentas(){
+      ventasBody.innerHTML = "";
+      ventas.forEach(v => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${v.producto}</td><td>${v.cantidad}</td><td>${v.total.toFixed(2)}</td>`;
+        ventasBody.appendChild(tr);
+      });
+    }
+
+    cargarProductos();
+  </script>
+</body>
+</html>

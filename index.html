@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar Sesión - NeoSweet Admin</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header>
+    <h1>Dulcería PEPE - Administración</h1>
+  </header>
+
+  <div class="login-container">
+    <h2>Iniciar Sesión Administrador</h2>
+    <form id="loginForm">
+      <label for="usuario">Usuario:</label>
+      <input type="text" id="usuario" name="usuario" required />
+
+      <label for="password">Contraseña:</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="error-msg" class="error-msg"></p>
+  </div>
+
+  <script>
+    const admin = { username: "admin", password: "admin123" };
+    const form = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('error-msg');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const usuarioInput = form.usuario.value.trim();
+      const passwordInput = form.password.value.trim();
+
+      if (usuarioInput === admin.username && passwordInput === admin.password) {
+        window.location.href = "productos.html";
+      } else {
+        errorMsg.textContent = "Usuario o contraseña incorrectos.";
+      }
+    });
+  </script>
+</body>
+</html>
